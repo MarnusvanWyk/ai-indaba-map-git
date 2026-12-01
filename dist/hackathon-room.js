@@ -216,19 +216,21 @@ const HACK_ROLES = [
 ];
 
 const hackTeams = [
-  { id: 'catalyst', name: 'Team Catalyst', project: 'PumpSense', description: 'Predicts pump failures early from vibration and temperature readings, so maintenance can be planned before a breakdown.', color: 0x66c5ce, prototype: 'pump',
-    members: ['Jacques Motaung', 'Hendrik Tshabalala', 'Kagiso Naidoo', 'Tebogo Shabalala', 'Lwazi Pretorius', 'Sipho Govender', 'Neo Pillay', 'Siyabonga Mabaso'] },
-  { id: 'safesite', name: 'Team SafeSite', project: 'PPE Vision', description: 'A camera model that spots missing hard hats, gloves and safety glasses on site and alerts the safety officer.', color: 0xf2e34a, prototype: 'camera',
-    members: ['Lungile Nel', 'Mandla Kruger', 'Ofentse Masilela', 'Mpho Tshabalala', 'Kamogelo Ngcobo', 'Zanele Steyn', 'Ayanda Tshabalala', 'Precious Maseko'] },
-  { id: 'docwise', name: 'Team DocWise', project: 'SOP Copilot', description: 'A GenAI assistant that answers operator questions from standard operating procedures and quotes the source section.', color: 0x8b4fd8, prototype: 'docs',
-    members: ['Pieter Dlamini', 'Andile Botha', 'Werner Mthembu', 'Busisiwe Steyn', 'Karabo Mokoena', 'Bheki Steyn', 'Nokuthula Mahlangu', 'Amahle Motaung'] },
-  { id: 'greenloop', name: 'Team GreenLoop', project: 'Emission Forecaster', description: 'Forecasts plant emissions a day ahead and suggests lower-carbon operating settings.', color: 0x6fbf73, prototype: 'plant',
-    members: ['Ntombi Phiri', 'Johan Chauke', 'Lindiwe Zulu', 'Masego Ntuli', 'Keabetswe Phiri', 'Kgomotso Ngcobo', 'Marike Motaung', 'Zodwa Makhubela'] },
-  { id: 'flowstate', name: 'Team FlowState', project: 'Smart Shift Planner', description: 'Builds shift rosters that balance skills, overtime and fatigue rules automatically.', color: 0xe8892c, prototype: 'calendar',
-    members: ['Musa Khumalo', 'Charl Sithole', 'Onalenna Mthembu', 'Lerato Mofokeng', 'Lebo Shabalala', 'Ruan Mofokeng', 'Annelie Phiri', 'Naledi Coetzee'] },
-  { id: 'talentai', name: 'Team TalentAI', project: 'Learning Pathfinder', description: 'Recommends personal learning paths from each employee skills gaps and career goals.', color: 0xf22cc2, prototype: 'chart',
-    members: ['Nandi Venter', 'Michelle Ndlovu', 'Themba Mthembu', 'Khanyisile Mahlangu', 'Thandiwe Sithole', 'Nomvula Mathebula', 'Vusi Nel', 'Sizwe Mthembu'] },
+  { id: 'catalyst', name: 'SB-01 · Logistics Assistant', project: 'AI Logistics Performance Assistant for Dispatch and Turnaround-Time Management', description: 'SB-01 with NTT Data: an AI assistant that tracks dispatch performance and helps manage turnaround time.', color: 0x66c5ce, prototype: 'pump',
+    members: ['Phello Ndaba', 'Shyline Mketshane', 'Mohamed September', 'Lebogang Maubane', 'Hans Coetzee', 'Cabangile', 'Jermaine'] },
+  { id: 'safesite', name: 'SB-02 · Packaging Quality', project: 'AI-Enabled Packaging Quality Inspection', description: 'SB-02: merging quality control into the packaging process with AI inspection.', color: 0xf2e34a, prototype: 'camera',
+    members: ['Niel Steenberg', 'Haydn Jones', 'Johanke Van Schalkwyk', 'Andile', 'Sfiso', 'Lerato'] },
+  { id: 'docwise', name: 'SB-03 · Supply Chain DSS', project: 'Supply Chain Product and Service AI DSS', description: 'SB-03: an AI decision support system (DSS) for supply chain products and services.', color: 0x8b4fd8, prototype: 'docs',
+    members: ['Tumisane Mpholo', 'Sboniso Ntuli', 'Alletta Nhlapho', 'Boitumelo Falatsi'] },
+  { id: 'greenloop', name: 'SB-04 · Trade Mark Agent', project: 'AI-Enabled Trade Mark Clearance and Portfolio-Watching Agent', description: 'SB-04: an AI agent that checks trade mark clearance and watches the trade mark portfolio.', color: 0x6fbf73, prototype: 'plant',
+    members: ['Ayesha Wepener', 'Basie Nene', 'Noah Mamyala', 'Kgothatso'] },
+  { id: 'flowstate', name: 'SB-05 · Knowledge System', project: 'AI-Powered Industrial Knowledge System', description: 'SB-05: an AI-powered system that makes industrial knowledge easy to find and use.', color: 0xe8892c, prototype: 'calendar',
+    members: ['Thandokuhle'] },
+  { id: 'talentai', name: 'SB-06 · Root Cause Engine', project: 'Autonomous Root Cause Intelligence Engine', description: 'SB-06: an autonomous engine that finds the root cause of plant and process problems.', color: 0xf22cc2, prototype: 'chart',
+    members: ['Vuyolwethu'] },
 ];
+
+
 
 // Mentors walk between the tables; crew stand at the whiteboards and coffee station.
 // where: 'walk:outer' | 'walk:middle' | 'walk:west' | 'walk:east' | 'whiteboard-1' | 'whiteboard-2' | 'coffee'
