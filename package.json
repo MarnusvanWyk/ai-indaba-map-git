@@ -6,6 +6,7 @@
   "description": "Dependency-free embeddable 3D venue map for Sasol AI Indaba 2.0 - Sasolburg, 3 December 2026",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:2d": "node scripts/build-2d.mjs",
     "serve": "python3 -m http.server 4173"
   },
   "exports": "./dist/ai-indaba-map.js"

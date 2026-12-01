@@ -1,13 +1,13 @@
 # Sasol AI Indaba 2.0 - Sasolburg 3D venue map
 
-A responsive, framework-neutral Web Component built from the supplied event-planning PDF for **3 December 2026**. It combines the overall venue plan, the detailed 42-stand exhibition layout, and the hackathon/catering/registration detail into one navigable 3D scene.
+A responsive, framework-neutral Web Component built from the supplied event-planning PDF for **3 December 2026**. It combines the overall venue plan, the named exhibitor-stand layout, and the hackathon/catering/registration detail into one navigable 3D scene.
 
 ![3D venue map preview](docs/preview.png)
 
 ## Included
 
 - Interactive WebGL 2 venue model with orbit, pan, zoom, pointer and touch controls
-- 42 individually selectable exhibition stands
+- 34 individually selectable, named exhibitor stands
 - Searchable destination list and camera presets
 - Selectable program, food, arrival, parking, facility and safety zones
 - `locationselect` custom event for app integration
@@ -37,7 +37,7 @@ map.addEventListener('locationselect', (event) => {
 });
 
 map.focusLocation('registration');
-// Other examples: exhibition, main-stage, hackathon, booth-1 ... booth-42
+// Other examples: exhibition, main-stage, hackathon, stand-sasol, stand-ibm, stand-dell ...
 ```
 
 ```html
@@ -63,6 +63,15 @@ The build script uses only Node.js. It combines the editable data and component 
 
 The names in `src/map-data.js` (`people`) are **sample names**. Replace them with real attendees, with their consent, before publishing. Each entry has `first`, `last`, `role` and `where` (a seat area such as `hackathon-seat`, or `path:<id>` for a walking route defined in `walkPaths`). Walking is switched off for users who have "reduce motion" turned on.
 
+## Hackathon room
+
+`hackathon/index.html` is a separate 3D page of the hackathon room: 6 team tables with 8 chairs each, 48 builders at laptops (typing, discussing, pointing, thinking and celebrating), a spinning prototype on each table, 6 walking mentors, whiteboards, a coffee station and the main screen. Click a table for the team's project and members, or a person for their name, role and what they are doing.
+
+- Teams, projects and names: `src/hackathon-data.js` (sample names - replace with real participants, with their consent).
+- Room layout and behaviour: `src/hackathon-room.js`.
+- `npm run build` produces `dist/hackathon-room.js`, which reuses the venue map's styling and 3D engine from `src/ai-indaba-map.js` (between the `ENGINE START` and `ENGINE END` markers).
+- On GitHub Pages it is published at `https://<your-username>.github.io/<repository-name>/hackathon/`. The venue map page links to it.
+
 ## Public API
 
 ### Methods
@@ -81,7 +90,7 @@ map.addEventListener('locationselect', ({ detail }) => {
 
 ## Customising locations
 
-Edit `src/map-data.js`, then run `npm run build`. The venue objects are data-driven. Exhibition assignments can be added to the 42 stand records when those names become available.
+Edit `src/map-data.js`, then run `npm run build`. The venue objects are data-driven. Exhibition assignments can be added to the 34 stand records when those names become available.
 
 ## Source interpretation and accuracy
 
@@ -94,3 +103,11 @@ A current WebGL 2-capable version of Chrome, Edge, Firefox or Safari is required
 ## Hosting on GitHub Pages
 
 The repository root contains `index.html`, which loads `dist/ai-indaba-map.js`, so GitHub Pages can serve the map as-is. No build step runs on GitHub, so run `npm run build` and commit `dist/` after every change. In the repository, go to **Settings > Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The map is then published at `https://<your-username>.github.io/<repository-name>/`.
+
+## 2D map (static)
+
+`map-2d/index.html` shows a non-interactive 2D venue map (`map-2d/ai-indaba-2d-map.svg`, plus a PNG copy). It is generated from `src/map-data.js` with `npm run build:2d`.
+
+## Exhibitor stands and main stage (1 Dec 2026)
+
+Stand names and positions are in `hallStands` in `src/map-data.js` (plan-pixel coordinates from the exhibitor floor plan). Both the 3D and 2D maps read them. The main-stage screen artwork is `STAGE_SCREEN_IMAGE` in the same file, and the speaker is the first entry in `people` (`where: 'stage-speaker'`).
