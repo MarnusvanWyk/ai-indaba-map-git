@@ -5,7 +5,7 @@
    - the shared WebGL engine from src/ai-indaba-map.js (ENGINE START ... ENGINE END)
    Edit the data file to change teams and names, then run `npm run build`. */
 import { palette, BACKGROUND_IMAGE } from './map-data.js';
-import { hackTeams, hackCrew, HACK_ROLES } from './hackathon-data.js';
+import { hackTeams, hackCrew, hackJudges, HACK_ROLES } from './hackathon-data.js';
 
 const ROOM = { width: 36, depth: 26 };
 const TABLE = { w: 5.2, d: 2.0, top: 0.75 };
@@ -24,6 +24,13 @@ const ACTIVITIES = {
   pointing: 'Pointing out a detail on the prototype',
   thinking: 'Thinking through the next step',
   celebrating: 'Celebrating a feature that works'
+};
+const JUDGE_ACTIVITIES = {
+  typing: 'Writing scores on the score sheet',
+  discussing: 'Comparing notes with the other judges',
+  pointing: 'Pointing out a strong point in a solution',
+  thinking: 'Weighing up the solutions',
+  celebrating: 'Impressed by a demo'
 };
 const SKINS = [0x8d5524, 0xc68642, 0x5c3a21, 0xe0ac69, 0x3d2314, 0xf1c27d, 0x6b4226];
 const SHIRTS = [palette.navy, palette.cyan, palette.magenta, 0xf2e34a, 0xf4f6fb, palette.purple, 0xe86f2c, 0x2fa36b, 0x2b6cb0];
@@ -63,7 +70,7 @@ class HackathonRoom extends HTMLElement {
         <div class="presets"><button data-preset="overview">Overview</button><button data-preset="top">Top view</button><button data-preset="screen">Screen</button></div></div>
       <div class="details" aria-live="polite"><span class="detail-tag">Hackathon room</span><h2 class="detail-title">Select a team or a person</h2><p class="detail-copy">Click a table to see what the team is building, or click a person to see their name and role.</p></div>
       <div class="hint">Drag: orbit · Shift + drag: pan · Scroll: zoom</div>
-      <div class="status"><b>${hackTeams.length}</b> tables · <b>${builders}</b> builders · <b>${hackCrew.length}</b> mentors &amp; crew</div>
+      <div class="status"><b>${hackTeams.length}</b> tables · <b>${builders}</b> builders · <b>${hackJudges.length}</b> judges · <b>${hackCrew.length}</b> mentors &amp; crew</div>
       <a class="backlink" href="#">← Venue map</a>
     </div>`;
     this.objects = []; this.pickables = []; this.labels = []; this.people = []; this.spinners = []; this.bars = [];
@@ -119,7 +126,9 @@ class HackathonRoom extends HTMLElement {
     this.screen();
     this.whiteboards();
     this.coffee();
+    this.prizes();
     hackTeams.forEach((team, i) => this.table(team, i));
+    this.judges();
     this.buildCrew();
   }
 
@@ -139,6 +148,55 @@ class HackathonRoom extends HTMLElement {
       for (let i = 0; i < 4; i++) this.add({ x: x + 0.05, y: 1.95 - i * 0.28, z: z - 0.9 + rand(z + i) * 0.4, w: 0.02, h: 0.05, d: 0.6 + rand(i * 3 + z) * 1.2, color: [palette.navy, palette.magenta, 0x2fa36b][i % 3] });
       this.add({ x: x + 0.05, y: 1.6, z: z + 0.9, w: 0.02, h: 0.5, d: 0.5, color: palette.cyan });
     }
+  }
+
+  /* Judges' table at the front (south) of the room: 3 judges facing the teams. */
+  judges() {
+    const cx = -2.5, cz = 11.0, w = 4.4, d = 1.1, top = TABLE.top, id = 'judges';
+    this.add({ x: cx, y: top - 0.025, z: cz, w, h: 0.05, d, color: 0x1f4f87, id }, true);
+    this.add({ x: cx, y: top / 2, z: cz - d / 2 + 0.03, w: w - 0.1, h: top - 0.05, d: 0.04, color: 0x163a66 });
+    this.add({ x: cx, y: top * 0.62, z: cz - d / 2 + 0.005, w: 2.2, h: 0.22, d: 0.01, color: 0xf2e34a });
+    for (const dx of [-1, 1]) this.add({ shape: 'cylinder', x: cx + dx * (w / 2 - 0.2), y: top / 2, z: cz + 0.35, w: 0.08, h: top, d: 0.08, color: 0x8c98aa });
+    this.label("Judges' table", [cx, 2.2, cz], '');
+    hackJudges.slice(0, 3).forEach((j, n) => {
+      const x = cx + (n - 1) * 1.4, z = cz + 0.85, heading = Math.PI;
+      this.chair(x, z, heading);
+      // score sheets, pen and name card in front of each judge
+      this.add({ x: x - 0.1, y: top + 0.006, z: cz - 0.05, w: 0.3, h: 0.01, d: 0.4, ry: 0.15 * (n - 1), color: 0xffffff });
+      this.add({ x: x + 0.12, y: top + 0.008, z: cz + 0.02, w: 0.3, h: 0.012, d: 0.4, ry: -0.2, color: 0xf4f6fb });
+      this.add({ x: x + 0.3, y: top + 0.02, z: cz - 0.05, w: 0.03, h: 0.03, d: 0.22, color: 0x172037 });
+      this.add({ x, y: top + 0.08, z: cz - 0.38, w: 0.4, h: 0.14, d: 0.02, color: 0xf2e34a });
+      if (n === 1) this.add({ x: x + 0.05, y: top + 0.05, z: cz + 0.12, w: 0.34, h: 0.025, d: 0.24, color: 0x9aa3b2 });
+      this.addPerson({ name: j.name, role: j.role || 'Judge', task: 'Assessing the hackathon solutions', team: null, judge: true, x, z, heading, seated: true, seatIndex: n });
+    });
+  }
+
+  /* Prize table at the front-left of the room. */
+  prizes() {
+    const cx = -11.5, cz = 11.2, w = 3.4, d = 1.1, top = TABLE.top, id = 'prizes';
+    this.add({ x: cx, y: top / 2, z: cz, w, h: top, d, color: 0x6f2dbd, id }, true);
+    this.add({ x: cx, y: top + 0.01, z: cz, w: w + 0.06, h: 0.03, d: d + 0.06, color: 0xf4f6fb });
+    const gold = 0xf2c230, silver = 0xc9d1dc, bronze = 0xc56b08;
+    // three trophies: gold in the middle (tallest), silver and bronze either side
+    [[0, gold, 1], [-0.75, silver, 0.8], [0.75, bronze, 0.68]].forEach(([dx, c, s]) => {
+      const x = cx + dx, y = top + 0.03;
+      this.add({ x, y: y + 0.06 * s, z: cz, w: 0.3 * s, h: 0.12 * s, d: 0.3 * s, color: 0x22252c });
+      this.add({ shape: 'cylinder', x, y: y + 0.24 * s, z: cz, w: 0.07 * s, h: 0.26 * s, d: 0.07 * s, color: c });
+      this.add({ shape: 'cylinder', x, y: y + 0.48 * s, z: cz, w: 0.34 * s, h: 0.26 * s, d: 0.34 * s, color: c });
+      this.add({ shape: 'sphere', x: x - 0.2 * s, y: y + 0.5 * s, z: cz, w: 0.12 * s, h: 0.16 * s, d: 0.05 * s, color: c });
+      this.add({ shape: 'sphere', x: x + 0.2 * s, y: y + 0.5 * s, z: cz, w: 0.12 * s, h: 0.16 * s, d: 0.05 * s, color: c });
+    });
+    // gift boxes with ribbons
+    [[-1.4, -0.25, 0x66c5ce], [1.35, -0.25, 0xf22cc2], [1.35, 0.3, 0x2fa36b]].forEach(([dx, dz, c], n) => {
+      const sz = 0.3 + n * 0.04, x = cx + dx, z = cz + dz, y = top + 0.03 + sz / 2;
+      this.add({ x, y, z, w: sz, h: sz, d: sz, color: c });
+      this.add({ x, y, z, w: sz + 0.01, h: sz + 0.01, d: 0.05, color: 0xffffff });
+      this.add({ x, y, z, w: 0.05, h: sz + 0.01, d: sz + 0.01, color: 0xffffff });
+    });
+    // medals and prize envelopes
+    for (let i = 0; i < 3; i++) this.add({ shape: 'cylinder', x: cx - 0.75 + i * 0.75, y: top + 0.035, z: cz + 0.38, w: 0.16, h: 0.02, d: 0.16, color: [gold, silver, bronze][i] });
+    this.add({ x: cx - 1.35, y: top + 0.035, z: cz + 0.3, w: 0.36, h: 0.015, d: 0.22, ry: 0.2, color: 0xf3eee0 });
+    this.label('Prizes', [cx, 1.95, cz], '');
   }
 
   coffee() {
@@ -410,8 +468,11 @@ class HackathonRoom extends HTMLElement {
       for (const o of this.people.filter((p) => p.team === t)) g.append(new Option(`${o.name} (${o.role})`, o.id));
       this.select.append(g);
     }
+    const gj = document.createElement('optgroup'); gj.label = 'Judges';
+    for (const o of this.people.filter((p) => p.judge)) gj.append(new Option(`${o.name} (${o.role})`, o.id));
+    this.select.append(gj);
     const g1 = document.createElement('optgroup'); g1.label = 'Mentors & crew';
-    for (const o of this.people.filter((p) => !p.team)) g1.append(new Option(`${o.name} (${o.role})`, o.id));
+    for (const o of this.people.filter((p) => !p.team && !p.judge)) g1.append(new Option(`${o.name} (${o.role})`, o.id));
     this.select.append(g1);
   }
 
@@ -485,6 +546,15 @@ class HackathonRoom extends HTMLElement {
       this.dispatchEvent(new CustomEvent('teamselect', { detail: { id: team.id, name: team.name, project: team.project }, bubbles: true, composed: true }));
       return true;
     }
+    if (id === 'judges' || id === 'prizes') {
+      this.follow = null;
+      const j = id === 'judges';
+      this.tweenTo(j ? [-2.5, 0.8, 11] : [-11.5, 0.8, 11.2], 8);
+      this.details.innerHTML = j
+        ? `<span class="detail-tag">Judging</span><h2 class="detail-title">Judges' table</h2><p class="detail-copy">${hackJudges.length} judges score each solution on its idea, impact and demo.</p><ul class="members">${this.people.filter((p) => p.judge).map((m) => `<li><button data-person="${m.id}">${esc(m.name)}</button></li>`).join('')}</ul>`
+        : `<span class="detail-tag">Awards</span><h2 class="detail-title">Prize table</h2><p class="detail-copy">Trophies, medals and prizes for the winning hackathon teams.</p>`;
+      return true;
+    }
     const o = this.people.find((p) => p.id === id); if (!o) return false;
     this.follow = o;
     this.tweenTo([o.x, 1, o.z], 6.5);
@@ -494,8 +564,8 @@ class HackathonRoom extends HTMLElement {
   }
 
   renderPersonDetails(o) {
-    const doing = o.seated ? ACTIVITIES[o.activity] : o.task;
-    const team = o.team ? `${o.team.name} · ${o.team.project}` : 'Hackathon crew';
+    const doing = o.seated ? (o.judge ? JUDGE_ACTIVITIES : ACTIVITIES)[o.activity] : o.task;
+    const team = o.team ? `${o.team.name} · ${o.team.project}` : o.judge ? "Judges' table" : 'Hackathon crew';
     this.details.innerHTML = `<span class="detail-tag">${esc(o.role)}</span><h2 class="detail-title">${esc(o.name)}</h2><p class="detail-copy"><strong>${esc(team)}</strong><br>${o.seated ? `${esc(o.task)}.<br>Right now: ${esc(doing)}.` : `${esc(doing)}.`}</p>`;
     this.shownActivity = o.activity;
   }

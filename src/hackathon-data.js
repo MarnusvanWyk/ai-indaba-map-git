@@ -1,29 +1,22 @@
 // Hackathon room data. All names are SAMPLE names: replace them with real participants (with their consent) before publishing.
 // Each team sits at one table of 8 chairs. Member n gets role n from HACK_ROLES.
 export const HACK_ROLES = [
-  { role: 'Data scientist', task: 'Training and tuning the model' },
-  { role: 'Software developer', task: 'Building the app and its API' },
-  { role: 'Process engineer', task: 'Checking the solution against plant reality' },
-  { role: 'UX designer', task: 'Designing the screens and user flow' },
-  { role: 'Business analyst', task: 'Writing the business case and pitch' },
-  { role: 'Data engineer', task: 'Cleaning and joining the source data' },
-  { role: 'Product owner', task: 'Prioritising features for the demo' },
-  { role: 'Cloud engineer', task: 'Deploying the prototype to the cloud' },
+  { role: 'Hackathon participant', task: 'Building the solution with the team' },
 ];
 
 export const hackTeams = [
-  { id: 'catalyst', name: 'Team Catalyst', project: 'PumpSense', description: 'Predicts pump failures early from vibration and temperature readings, so maintenance can be planned before a breakdown.', color: 0x66c5ce, prototype: 'pump',
-    members: ['Jacques Motaung', 'Hendrik Tshabalala', 'Kagiso Naidoo', 'Tebogo Shabalala', 'Lwazi Pretorius', 'Sipho Govender', 'Neo Pillay', 'Siyabonga Mabaso'] },
-  { id: 'safesite', name: 'Team SafeSite', project: 'PPE Vision', description: 'A camera model that spots missing hard hats, gloves and safety glasses on site and alerts the safety officer.', color: 0xf2e34a, prototype: 'camera',
-    members: ['Lungile Nel', 'Mandla Kruger', 'Ofentse Masilela', 'Mpho Tshabalala', 'Kamogelo Ngcobo', 'Zanele Steyn', 'Ayanda Tshabalala', 'Precious Maseko'] },
-  { id: 'docwise', name: 'Team DocWise', project: 'SOP Copilot', description: 'A GenAI assistant that answers operator questions from standard operating procedures and quotes the source section.', color: 0x8b4fd8, prototype: 'docs',
-    members: ['Pieter Dlamini', 'Andile Botha', 'Werner Mthembu', 'Busisiwe Steyn', 'Karabo Mokoena', 'Bheki Steyn', 'Nokuthula Mahlangu', 'Amahle Motaung'] },
-  { id: 'greenloop', name: 'Team GreenLoop', project: 'Emission Forecaster', description: 'Forecasts plant emissions a day ahead and suggests lower-carbon operating settings.', color: 0x6fbf73, prototype: 'plant',
-    members: ['Ntombi Phiri', 'Johan Chauke', 'Lindiwe Zulu', 'Masego Ntuli', 'Keabetswe Phiri', 'Kgomotso Ngcobo', 'Marike Motaung', 'Zodwa Makhubela'] },
-  { id: 'flowstate', name: 'Team FlowState', project: 'Smart Shift Planner', description: 'Builds shift rosters that balance skills, overtime and fatigue rules automatically.', color: 0xe8892c, prototype: 'calendar',
-    members: ['Musa Khumalo', 'Charl Sithole', 'Onalenna Mthembu', 'Lerato Mofokeng', 'Lebo Shabalala', 'Ruan Mofokeng', 'Annelie Phiri', 'Naledi Coetzee'] },
-  { id: 'talentai', name: 'Team TalentAI', project: 'Learning Pathfinder', description: 'Recommends personal learning paths from each employee skills gaps and career goals.', color: 0xf22cc2, prototype: 'chart',
-    members: ['Nandi Venter', 'Michelle Ndlovu', 'Themba Mthembu', 'Khanyisile Mahlangu', 'Thandiwe Sithole', 'Nomvula Mathebula', 'Vusi Nel', 'Sizwe Mthembu'] },
+  { id: 'catalyst', name: 'SB-01 · Logistics Assistant', project: 'AI Logistics Performance Assistant for Dispatch and Turnaround-Time Management', description: 'SB-01 with NTT Data: an AI assistant that tracks dispatch performance and helps manage turnaround time.', color: 0x66c5ce, prototype: 'pump',
+    members: ['Phello Ndaba', 'Shyline Mketshane', 'Mohamed September', 'Lebogang Maubane', 'Hans Coetzee', 'Cabangile', 'Jermaine'] },
+  { id: 'safesite', name: 'SB-02 · Packaging Quality', project: 'AI-Enabled Packaging Quality Inspection', description: 'SB-02: merging quality control into the packaging process with AI inspection.', color: 0xf2e34a, prototype: 'camera',
+    members: ['Niel Steenberg', 'Haydn Jones', 'Johanke Van Schalkwyk', 'Andile', 'Sfiso', 'Lerato'] },
+  { id: 'docwise', name: 'SB-03 · Supply Chain DSS', project: 'Supply Chain Product and Service AI DSS', description: 'SB-03: an AI decision support system (DSS) for supply chain products and services.', color: 0x8b4fd8, prototype: 'docs',
+    members: ['Tumisane Mpholo', 'Sboniso Ntuli', 'Alletta Nhlapho', 'Boitumelo Falatsi'] },
+  { id: 'greenloop', name: 'SB-04 · Trade Mark Agent', project: 'AI-Enabled Trade Mark Clearance and Portfolio-Watching Agent', description: 'SB-04: an AI agent that checks trade mark clearance and watches the trade mark portfolio.', color: 0x6fbf73, prototype: 'plant',
+    members: ['Ayesha Wepener', 'Basie Nene', 'Noah Mamyala', 'Kgothatso'] },
+  { id: 'flowstate', name: 'SB-05 · Knowledge System', project: 'AI-Powered Industrial Knowledge System', description: 'SB-05: an AI-powered system that makes industrial knowledge easy to find and use.', color: 0xe8892c, prototype: 'calendar',
+    members: ['Thandokuhle'] },
+  { id: 'talentai', name: 'SB-06 · Root Cause Engine', project: 'Autonomous Root Cause Intelligence Engine', description: 'SB-06: an autonomous engine that finds the root cause of plant and process problems.', color: 0xf22cc2, prototype: 'chart',
+    members: ['Vuyolwethu'] },
 ];
 
 // Mentors walk between the tables; crew stand at the whiteboards and coffee station.
@@ -34,8 +27,16 @@ export const hackCrew = [
   { name: 'Yolanda Venter', role: 'AI mentor', where: 'walk:middle' },
   { name: 'Reabetswe Pillay', role: 'Cloud mentor', where: 'walk:west' },
   { name: 'Refilwe Mthembu', role: 'Data mentor', where: 'walk:east' },
-  { name: 'Kabelo du Plessis', role: 'Judge', where: 'walk:middle' },
+  { name: 'Kabelo du Plessis', role: 'Hackathon mentor', where: 'walk:middle' },
   { name: 'Thabo Mokoena', role: 'Facilitator', where: 'whiteboard-1' },
   { name: 'Dineo Mofokeng', role: 'Design coach', where: 'whiteboard-2' },
   { name: 'Tumelo Steyn', role: 'Event crew', where: 'coffee' },
+];
+
+// Judges sit at the judges' table at the front (south) of the room and score the solutions.
+// Replace these with the real judges' names.
+export const hackJudges = [
+  { name: 'Judge 1', role: 'Judge' },
+  { name: 'Judge 2', role: 'Judge' },
+  { name: 'Judge 3', role: 'Judge' },
 ];
